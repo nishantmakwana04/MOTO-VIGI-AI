@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-primary: rgb(var(--brand-primary));
+  --color-brand-safe: rgb(var(--brand-safe));
+  --color-brand-warn: rgb(var(--brand-warn));
+  --color-brand-danger: rgb(var(--brand-danger));
+  --color-panel-bg: var(--panel-bg);
+  --color-panel-border: var(--panel-border);
+  --font-sans: var(--font-sans), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+/* Light Mode - Soft Neumorphic */
+:root {
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --brand-primary: 15, 23, 42;
+  --brand-safe: 16, 185, 129;
+  --brand-warn: 245, 158, 11;
+  --brand-danger: 239, 68, 68;
+  --panel-bg: rgba(255, 255, 255, 0.8);
+  --panel-border: rgba(0, 0, 0, 0.05);
+}
+
+/* Dark Mode - Tesla/Lucid Style */
+.dark {
+  --background: #000000;
+  --foreground: #FFFFFF;
+  --brand-primary: 255, 255, 255;
+  --brand-safe: 52, 211, 153;
+  --brand-warn: 251, 191, 36;
+  --brand-danger: 248, 113, 113;
+  --panel-bg: rgba(255, 255, 255, 0.03);
+  --panel-border: rgba(255, 255, 255, 0.08);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  /* Ultra clean background, no grids, just a subtle radial glow in dark mode */
+  background-image: none;
+}
+
+.dark body {
+  background-image: radial-gradient(circle at 50% -20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+}
+
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.dark .glass-panel {
+  box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Elegant, soft glows instead of harsh cyberpunk neon */
+.glow-text-safe {
+  text-shadow: 0 0 12px rgba(var(--brand-safe), 0.4);
+}
+.glow-text-warn {
+  text-shadow: 0 0 12px rgba(var(--brand-warn), 0.4);
+}
+.glow-text-danger {
+  text-shadow: 0 0 12px rgba(var(--brand-danger), 0.4);
+}
